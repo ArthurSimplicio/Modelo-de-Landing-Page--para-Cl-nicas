@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modelo de Landing Page para Clínicas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary: #66ccff;
+      --muted: #b3b3b3;
+      --dark: #0f1723;
+      --card-bg: #ffffff;
+      --max-width: 1100px;
+      --radius: 14px;
+      --glass: rgba(255,255,255,0.85);
+      color-scheme: light;
+      --shadow: 0 6px 20px rgba(15,23,35,0.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0;
+
+      /* 🔥 NOVO BACKGROUND — mais limpo e moderno */
+      background: #f8fcff;
+
+      color: var(--dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    /* NAV */
+    header{
+      position: sticky;
+      top:0;
+
+      /* 🔥 FIX DO MENU SUMINDO */
+      background: #ffffff;
+      z-index: 9999;
+
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-wrap{
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:var(--dark);
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--primary), #4fb3e6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow: var(--shadow);
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin:0;
+      padding:0;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--dark);
+      font-weight:600;
+      font-size:15px;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    nav a:hover{ background: rgba(102,204,255,0.12) }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:32px;
+      align-items:center;
+      padding:48px 0;
+      min-height:380px;
+    }
+    .hero-left{
+      padding-right:8px;
+    }
+    .eyebrow{
+      display:inline-block;
+      background: rgba(102,204,255,0.12);
+      color: var(--primary);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:13px;
+      margin-bottom:18px;
+    }
+    .headline{
+      font-size: clamp(28px, 4.3vw, 44px);
+      margin:0 0 12px 0;
+      line-height:1.02;
+      font-weight:800;
+      color: #072033;
+      text-align: left;
+    }
+    .subtitle{
+      font-size: clamp(15px, 1.6vw, 18px);
+      color:#374151;
+      margin:0 0 22px 0;
+    }
+    .cta-row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      background: var(--primary);
+      color:#042028;
+      border: none;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 30px rgba(102,204,255,0.18);
+      transition: transform .12s ease;
+      text-decoration:none;
+    }
+    .btn:hover{ transform: translateY(-3px) }
+    .btn-ghost{
+      background:transparent;
+      border:1px solid var(--muted);
+      color:var(--dark);
+      padding:11px 16px;
+      border-radius:12px;
+      font-weight:600;
+      text-decoration:none;
+    }
+
+    .hero-right{
+      width:100%;
+      height:320px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(102,204,255,0.06), rgba(179,179,179,0.02));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-image{
+      width:100%;
+      height:100%;
+      display:block;
+
+      /* 🔥 Mantido exatamente como você pediu (imagem customizada) */
+      background-image: url('/images/image.png');
+      background-size: cover;
+
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-weight:600;
+      padding:20px;
+    }
+    .hero-image .hint{
+      max-width:260px;
+      text-align:center;
+      font-size:14px;
+    }
+
+    /* SECTIONS */
+    section{
+      padding:40px 0;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:baseline;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:20px;
+      color: #072033;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:18px;
+    }
+    .card{
+      background: var(--card-bg);
+      border-radius:14px;
+      padding:18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(10,20,30,0.03);
+    }
+
+    .service-icon{
+      width:48px;
+      height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:12px;
+      background: linear-gradient(180deg,var(--primary), #4fb3e6);
+      color:white;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    .service-title{
+      font-weight:700;
+      margin:0 0 6px 0;
+      font-size:16px;
+    }
+    .service-desc{
+      margin:0;
+      color:#475467;
+      font-size:14px;
+    }
+
+    /* Testimonials */
+    .testimonials{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:18px;
+    }
+    .testimonial{
+      padding:18px;
+      border-radius:14px;
+      background: linear-gradient(180deg,#ffffff, #fbfdff);
+      box-shadow: var(--shadow);
+      border:1px solid rgba(0,0,0,0.03);
+    }
+    .quote{
+      font-style:italic;
+      color:#0b1720;
+      margin-bottom:12px;
+    }
+    .author{font-weight:700; color:#0b1720; font-size:14px}
+
+    /* Contact big card */
+    .contact-card{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      padding:26px;
+      border-radius:18px;
+      background: linear-gradient(90deg, rgba(102,204,255,0.08), rgba(179,179,179,0.02));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(102,204,255,0.12);
+    }
+    .contact-details{ flex:1 }
+    .contact-details p{ margin:8px 0; color:#0b1720 }
+
+    .whatsapp-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background: #25D366;
+      color: white;
+      border-radius:12px;
+      padding:14px 18px;
+      text-decoration:none;
+      font-weight:800;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.14);
+    }
+
+    /* FAQ */
+    .faq-list{
+      display:grid;
+      gap:12px;
+    }
+    .faq-item{
+      padding:16px;
+      border-radius:12px;
+      background: linear-gradient(180deg,#ffffff, #fbfdff);
+      border:1px solid rgba(0,0,0,0.04);
+      box-shadow: var(--shadow);
+    }
+    .faq-question{ font-weight:700; margin:0 0 6px 0 }
+    .faq-answer{ margin:0; color:#334155 }
+
+    footer{
+      margin-top:36px;
+      padding:28px 0;
+      border-top: 1px solid rgba(0,0,0,0.04);
+      color:#475467;
+    }
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; padding:28px 0; gap:18px }
+      .hero-right{ height:220px }
+      .grid-3, .testimonials{ grid-template-columns: 1fr }
+      nav ul{ display:none }
+      .nav-actions{ display:flex; gap:10px }
+      .container{ padding:20px; }
+      .contact-card{ flex-direction:column; align-items:stretch }
+      .footer-inner{ flex-direction:column; align-items:flex-start }
+    }
+
+    @media (max-width:420px){
+      .headline{ font-size:28px }
+      .hero-right{ height:180px }
+      .hero-image .hint{ max-width:200px }
+    }
+
+    .muted{ color:var(--muted) }
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#inicio" class="brand" aria-label="Clínica Odontológica - Inicio">
+        <div class="logo">CO</div>
+        <div>
+          <div style="font-weight:800">Clínica Odontológica</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Sorriso Novo, Confiança Renovada</div>
+        </div>
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contate-nos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn" href="#contato">Agende</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="hero" aria-label="Apresentação">
+        <div class="hero-left">
+          <span class="eyebrow">Sorriso Novo</span>
+          <h1 class="headline">Sorriso Novo, Confiança Renovada.</h1>
+          <p class="subtitle">Cuidamos da sua saúde bucal com tecnologia, precisão e humanidade. Descubra uma experiência odontológica moderna, segura e totalmente pensada para você — da prevenção aos tratamentos estéticos avançados.</p>
+
+          <div class="cta-row">
+            <a class="btn" href="#contato">Agendar Consulta</a>
+            <a class="btn-ghost" href="#servicos">Ver serviços</a>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="hero-image">
+            <div class="hint"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section id="servicos" aria-labelledby="servicos-title">
+        <div class="section-title">
+          <h2 id="servicos-title">Nossos serviços</h2>
+        </div>
+
+        <div class="grid-3" role="list">
+          <article class="card" role="listitem">
+            <div class="service-icon" aria-hidden="true">🪥</div>
+            <h3 class="service-title">Limpeza e Prevenção</h3>
+            <p class="service-desc">Cuidados essenciais para manter dentes e gengivas saudáveis: profilaxia completa, avaliação e orientação personalizada de higiene para prevenir problemas futuros.</p>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="service-icon" aria-hidden="true">✨</div>
+            <h3 class="service-title">Clareamento Dental</h3>
+            <p class="service-desc">Tratamento seguro e eficaz para recuperar o brilho do sorriso com técnicas modernas, conforto e resultados visíveis em poucas sessões.</p>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="service-icon" aria-hidden="true">🦷</div>
+            <h3 class="service-title">Implantes Dentários</h3>
+            <p class="service-desc">Solução definitiva para repor dentes perdidos, restaurando função e estética com materiais de alta qualidade e protocolos seguros.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DEPOIMENTOS -->
+      <section id="depoimentos" aria-labelledby="depoimentos-title">
+        <div class="section-title">
+          <h2 id="depoimentos-title">O que nossos pacientes dizem</h2>
+        </div>
+
+        <div class="testimonials" role="list">
+          <div class="testimonial" role="listitem">
+            <p class="quote">“Serviço impecável! A equipe é super atenciosa e meu sorriso nunca esteve tão bonito.”</p>
+            <div class="author">— Mariana A.</div>
+          </div>
+
+          <div class="testimonial" role="listitem">
+            <p class="quote">“Tinha muito medo de dentista, mas aqui encontrei cuidado, paciência e profissionalismo.”</p>
+            <div class="author">— Lucas R.</div>
+          </div>
+
+          <div class="testimonial" role="listitem">
+            <p class="quote">“Fiz implante e o resultado ficou perfeito. Recomendo a clínica para todos!”</p>
+            <div class="author">— Fernanda S.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" aria-labelledby="contato-title">
+        <div class="section-title">
+          <h2 id="contato-title">Contate-nos</h2>
+        </div>
+
+        <div class="contact-card" role="region" aria-label="Formas de contato">
+          <div class="contact-details">
+            <h3 style="margin-top:0">Agende sua consulta agora mesmo!</h3>
+            <p><strong>Telefone:</strong> (XX) XXXX-XXXX</p>
+            <p><strong>WhatsApp:</strong> (XX) XXXXX-XXXX</p>
+            <p><strong>Endereço:</strong> Rua Exemplo, 123 — Bairro, Cidade</p>
+            <p><strong>E-mail:</strong> contato@clinicaodontologica.com</p>
+            <p style="margin-top:10px;color:#334155">Ou clique no botão ao lado para iniciar uma conversa direta no WhatsApp. Se preferir, envie seu nome e melhor horário para retornarmos.</p>
+          </div>
+
+          <div style="min-width:230px; display:flex; align-items:center; justify-content:center;">
+            <a class="whatsapp-btn" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20.52 3.48A11.92 11.92 0 0 0 12 0C5.373 0 .042 5.324.042 11.98c0 2.118.553 4.182 1.603 6.002L0 24l6.29-1.644a11.94 11.94 0 0 0 5.71 1.475h.005c6.627 0 11.958-5.324 11.958-11.98 0-3.198-1.254-6.203-3.444-8.352z" fill="#fff"/>
+                <path d="M17.29 14.83c-.29-.15-1.72-.85-1.98-.95-.26-.1-.45-.15-.64.15-.18.29-.72.95-.88 1.14-.16.19-.33.21-.61.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.43-1.71-1.6-2-.17-.29-.02-.45.13-.6.13-.12.29-.33.44-.5.14-.17.19-.29.29-.48.1-.19.04-.36-.02-.51-.06-.15-.64-1.55-.88-2.14-.23-.57-.47-.49-.64-.5l-.55-.01c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.46s1.03 2.85 1.17 3.05c.15.19 2.03 3.1 4.92 4.34 2.7 1.14 2.7.76 3.19.72.49-.04 1.57-.64 1.79-1.26.22-.62.22-1.15.15-1.26-.07-.11-.26-.18-.55-.33z" fill="#25D366"/>
+              </svg>
+              <span>Conversar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" aria-labelledby="faq-title">
+        <div class="section-title">
+          <h2 id="faq-title">FAQ — Perguntas Frequentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <p class="faq-question">1. O clareamento dental dói?</p>
+            <p class="faq-answer">Não. Alguns pacientes podem sentir uma sensibilidade leve e temporária. Utilizamos técnicas que minimizam desconfortos e orientamos medidas para reduzir qualquer sensibilidade pós-procedimento.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-question">2. Em quanto tempo o implante fica pronto?</p>
+            <p class="faq-answer">Depende do caso e da necessidade de enxerto, mas o processo costuma levar entre 3 a 6 meses desde a colocação do implante até a prótese final. Cada etapa é acompanhada por exames e avaliações.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-question">3. Vocês atendem convênio?</p>
+            <p class="faq-answer">Sim, trabalhamos com diversos planos odontológicos. Entre em contato informando o nome do convênio para verificarmos cobertura e procedimentos autorizados.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-question">4. Preciso marcar com antecedência?</p>
+            <p class="faq-answer">Recomendamos agendar para garantir o horário desejado. Também atendemos encaixes quando possível — fale conosco pelo WhatsApp para verificar horários disponíveis.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>Clínica Odontológica</strong><br>
+          Rua Exemplo, 123 — Bairro, Cidade<br>
+          (XX) XXXX-XXXX · contato@clinicaodontologica.com
+        </div>
+
+        <div style="text-align:right">
+          <div style="font-weight:700">© <span id="year"></span> Clínica Odontológica</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Cuidando do seu sorriso com excelência e dedicação.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
