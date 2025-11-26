@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Modelo de Landing Page para Clínicas</title>
+  <title>Modelo de Landing Page — Clínicas Odontológicas</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -24,13 +24,22 @@
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
       margin:0;
 
-      /* 🔥 NOVO BACKGROUND — mais limpo e moderno */
       background: #f8fcff;
 
       color: var(--dark);
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
       line-height:1.45;
+    }
+
+    .top-banner{
+      width:100%;
+      text-align:center;
+      background:#66ccff;
+      color:#042028;
+      font-weight:700;
+      padding:10px 12px;
+      font-size:14px;
     }
 
     .container{
@@ -43,11 +52,8 @@
     header{
       position: sticky;
       top:0;
-
-      /* 🔥 FIX DO MENU SUMINDO */
       background: #ffffff;
       z-index: 9999;
-
       border-bottom: 1px solid rgba(0,0,0,0.06);
       backdrop-filter: blur(6px);
     }
@@ -177,7 +183,6 @@
       height:100%;
       display:block;
 
-      /* 🔥 Mantido exatamente como você pediu (imagem customizada) */
       background-image: url('images/image.png');
       background-size: cover;
 
@@ -248,7 +253,6 @@
       font-size:14px;
     }
 
-    /* Testimonials */
     .testimonials{
       display:grid;
       grid-template-columns: repeat(3,1fr);
@@ -268,7 +272,6 @@
     }
     .author{font-weight:700; color:#0b1720; font-size:14px}
 
-    /* Contact big card */
     .contact-card{
       display:flex;
       gap:24px;
@@ -295,7 +298,6 @@
       box-shadow: 0 8px 24px rgba(37,211,102,0.14);
     }
 
-    /* FAQ */
     .faq-list{
       display:grid;
       gap:12px;
@@ -324,7 +326,6 @@
       flex-wrap:wrap;
     }
 
-    /* Responsive */
     @media (max-width: 900px){
       .hero{ grid-template-columns: 1fr; padding:28px 0; gap:18px }
       .hero-right{ height:220px }
@@ -346,14 +347,21 @@
     .center{text-align:center}
   </style>
 </head>
+
 <body>
+
+  <!-- 🔥 NOVA TARJA DESTACADA -->
+  <div class="top-banner">
+    Exemplo demonstrativo — sua clínica pode ter uma página assim.
+  </div>
+
   <header>
     <div class="nav-wrap">
       <a href="#inicio" class="brand" aria-label="Clínica Odontológica - Inicio">
         <div class="logo">CO</div>
         <div>
-          <div style="font-weight:800">Clínica Odontológica</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px">Sorriso Novo, Confiança Renovada</div>
+          <div style="font-weight:800">Modelo para Clínicas</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Exemplo de Landing Page</div>
         </div>
       </a>
 
@@ -379,12 +387,12 @@
       <!-- HERO -->
       <section class="hero" aria-label="Apresentação">
         <div class="hero-left">
-          <span class="eyebrow">Sorriso Novo</span>
-          <h1 class="headline">Sorriso Novo, Confiança Renovada.</h1>
-          <p class="subtitle">Cuidamos da sua saúde bucal com tecnologia, precisão e humanidade. Descubra uma experiência odontológica moderna, segura e totalmente pensada para você — da prevenção aos tratamentos estéticos avançados.</p>
+          <span class="eyebrow">Modelo para Clínicas</span>
+          <h1 class="headline">Landing Page Profissional para Clínicas Odontológicas</h1>
+          <p class="subtitle">Este é um modelo demonstrativo. A versão final para sua clínica será personalizada com seus serviços, fotos, informações e WhatsApp.</p>
 
           <div class="cta-row">
-            <a class="btn" href="#contato">Agendar Consulta</a>
+            <a class="btn" href="#cta-final">Quero uma página assim</a>
             <a class="btn-ghost" href="#servicos">Ver serviços</a>
           </div>
         </div>
@@ -404,21 +412,21 @@
 
         <div class="grid-3" role="list">
           <article class="card" role="listitem">
-            <div class="service-icon" aria-hidden="true">🪥</div>
+            <div class="service-icon">🪥</div>
             <h3 class="service-title">Limpeza e Prevenção</h3>
-            <p class="service-desc">Cuidados essenciais para manter dentes e gengivas saudáveis: profilaxia completa, avaliação e orientação personalizada de higiene para prevenir problemas futuros.</p>
+            <p class="service-desc">Cuidados essenciais para manter dentes e gengivas saudáveis.</p>
           </article>
 
           <article class="card" role="listitem">
-            <div class="service-icon" aria-hidden="true">✨</div>
+            <div class="service-icon">✨</div>
             <h3 class="service-title">Clareamento Dental</h3>
-            <p class="service-desc">Tratamento seguro e eficaz para recuperar o brilho do sorriso com técnicas modernas, conforto e resultados visíveis em poucas sessões.</p>
+            <p class="service-desc">Tratamento moderno e seguro com resultados visíveis.</p>
           </article>
 
           <article class="card" role="listitem">
-            <div class="service-icon" aria-hidden="true">🦷</div>
+            <div class="service-icon">🦷</div>
             <h3 class="service-title">Implantes Dentários</h3>
-            <p class="service-desc">Solução definitiva para repor dentes perdidos, restaurando função e estética com materiais de alta qualidade e protocolos seguros.</p>
+            <p class="service-desc">Reposição definitiva de dentes com materiais de alta qualidade.</p>
           </article>
         </div>
       </section>
@@ -426,7 +434,7 @@
       <!-- DEPOIMENTOS -->
       <section id="depoimentos" aria-labelledby="depoimentos-title">
         <div class="section-title">
-          <h2 id="depoimentos-title">O que nossos pacientes dizem</h2>
+          <h2 id="depoimentos-title">Depoimentos (ilustrativos)</h2>
         </div>
 
         <div class="testimonials" role="list">
@@ -453,56 +461,35 @@
           <h2 id="contato-title">Contate-nos</h2>
         </div>
 
-        <div class="contact-card" role="region" aria-label="Formas de contato">
+        <div class="contact-card">
           <div class="contact-details">
-            <h3 style="margin-top:0">Agende sua consulta agora mesmo!</h3>
-            <p><strong>Telefone:</strong> (XX) XXXX-XXXX</p>
-            <p><strong>WhatsApp:</strong> (XX) XXXXX-XXXX</p>
-            <p><strong>Endereço:</strong> Rua Exemplo, 123 — Bairro, Cidade</p>
-            <p><strong>E-mail:</strong> contato@clinicaodontologica.com</p>
-            <p style="margin-top:10px;color:#334155">Ou clique no botão ao lado para iniciar uma conversa direta no WhatsApp. Se preferir, envie seu nome e melhor horário para retornarmos.</p>
+            <h3>Exemplo de área de contato</h3>
+            <p>Esta área será personalizada com as informações reais da sua clínica.</p>
           </div>
 
           <div style="min-width:230px; display:flex; align-items:center; justify-content:center;">
-            <a class="whatsapp-btn" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.52 3.48A11.92 11.92 0 0 0 12 0C5.373 0 .042 5.324.042 11.98c0 2.118.553 4.182 1.603 6.002L0 24l6.29-1.644a11.94 11.94 0 0 0 5.71 1.475h.005c6.627 0 11.958-5.324 11.958-11.98 0-3.198-1.254-6.203-3.444-8.352z" fill="#fff"/>
-                <path d="M17.29 14.83c-.29-.15-1.72-.85-1.98-.95-.26-.1-.45-.15-.64.15-.18.29-.72.95-.88 1.14-.16.19-.33.21-.61.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.43-1.71-1.6-2-.17-.29-.02-.45.13-.6.13-.12.29-.33.44-.5.14-.17.19-.29.29-.48.1-.19.04-.36-.02-.51-.06-.15-.64-1.55-.88-2.14-.23-.57-.47-.49-.64-.5l-.55-.01c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.46s1.03 2.85 1.17 3.05c.15.19 2.03 3.1 4.92 4.34 2.7 1.14 2.7.76 3.19.72.49-.04 1.57-.64 1.79-1.26.22-.62.22-1.15.15-1.26-.07-.11-.26-.18-.55-.33z" fill="#25D366"/>
-              </svg>
+            <a class="whatsapp-btn" href="https://wa.me/5585981724898" target="_blank">
               <span>Conversar no WhatsApp</span>
             </a>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section id="faq" aria-labelledby="faq-title">
+      <!-- CTA FINAL NOVA SEÇÃO -->
+      <section id="cta-final">
         <div class="section-title">
-          <h2 id="faq-title">FAQ — Perguntas Frequentes</h2>
+          <h2>Personalize esta página para sua clínica</h2>
         </div>
 
-        <div class="faq-list">
-          <div class="faq-item">
-            <p class="faq-question">1. O clareamento dental dói?</p>
-            <p class="faq-answer">Não. Alguns pacientes podem sentir uma sensibilidade leve e temporária. Utilizamos técnicas que minimizam desconfortos e orientamos medidas para reduzir qualquer sensibilidade pós-procedimento.</p>
-          </div>
+        <p style="font-size:16px; color:#30404d; margin-bottom:20px;">
+          Esta página pode ser totalmente personalizada para sua clínica em até 24h: cores, fotos, textos, serviços, WhatsApp e identidade visual.
+        </p>
 
-          <div class="faq-item">
-            <p class="faq-question">2. Em quanto tempo o implante fica pronto?</p>
-            <p class="faq-answer">Depende do caso e da necessidade de enxerto, mas o processo costuma levar entre 3 a 6 meses desde a colocação do implante até a prótese final. Cada etapa é acompanhada por exames e avaliações.</p>
-          </div>
-
-          <div class="faq-item">
-            <p class="faq-question">3. Vocês atendem convênio?</p>
-            <p class="faq-answer">Sim, trabalhamos com diversos planos odontológicos. Entre em contato informando o nome do convênio para verificarmos cobertura e procedimentos autorizados.</p>
-          </div>
-
-          <div class="faq-item">
-            <p class="faq-question">4. Preciso marcar com antecedência?</p>
-            <p class="faq-answer">Recomendamos agendar para garantir o horário desejado. Também atendemos encaixes quando possível — fale conosco pelo WhatsApp para verificar horários disponíveis.</p>
-          </div>
-        </div>
+        <a class="btn" href="https://wa.me/5585981724898" target="_blank">
+          Quero uma página assim
+        </a>
       </section>
+
     </div>
   </main>
 
@@ -510,14 +497,13 @@
     <div class="container">
       <div class="footer-inner">
         <div>
-          <strong>Clínica Odontológica</strong><br>
-          Rua Exemplo, 123 — Bairro, Cidade<br>
-          (XX) XXXX-XXXX · contato@clinicaodontologica.com
+          <strong>Modelo de Landing Page</strong><br>
+          Exemplo demonstrativo<br>
         </div>
 
         <div style="text-align:right">
-          <div style="font-weight:700">© <span id="year"></span> Clínica Odontológica</div>
-          <div style="color:var(--muted);font-size:13px;margin-top:6px">Cuidando do seu sorriso com excelência e dedicação.</div>
+          <div style="font-weight:700">© <span id="year"></span> Modelo de Clínica</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Demonstração profissional.</div>
         </div>
       </div>
     </div>
@@ -526,6 +512,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+
 </body>
 </html>
-
